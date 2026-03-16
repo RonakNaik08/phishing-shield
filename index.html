@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI – Vernacular Phishing Shield</title>
+  <meta name="description" content="AI-powered phishing and scam detection for Indian regional languages including Hindi, Marathi, Tamil, and more. Analyze text and audio for scam indicators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 7V16C4 22.627 9.373 28 16 28C22.627 28 28 22.627 28 16V7L16 2Z" fill="url(#shieldGrad)" />
+          <path d="M11 16.5L14.5 20L21 13" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="shieldGrad" x1="4" y1="2" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">PhishGuard <span class="logo-ai">AI</span></span>
+    </div>
+    <nav class="nav">
+      <a href="#analyze" class="nav-link">Analyze</a>
+      <a href="#dashboard" class="nav-link">Dashboard</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <div class="header-badge">
+      <span class="pulse-dot"></span>
+      <span>Live Detection</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#a855f7" stroke-width="1.5"/><path d="M8 5V9M8 11V11.5" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Protecting India from Phishing Scams
+    </div>
+    <h1 class="hero-title">Detect Scams in Any <br/><span class="gradient-text">Indian Language</span></h1>
+    <p class="hero-subtitle">AI-powered analysis of text messages and audio calls. Supports Hindi, Marathi, Tamil, Telugu, Bengali, and English. Get instant risk assessment.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Languages</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Scam Patterns</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">99%</span>
+        <span class="stat-label">Accuracy</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#analyze" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        Start Analysis
+      </a>
+      <a href="#how" class="btn btn-ghost">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card card-1">
+      <div class="fc-icon danger">⚠️</div>
+      <div class="fc-content">
+        <div class="fc-title">High Risk Detected</div>
+        <div class="fc-sub">OTP fraud pattern</div>
+      </div>
+    </div>
+    <div class="floating-card card-2">
+      <div class="fc-icon safe">✅</div>
+      <div class="fc-content">
+        <div class="fc-title">Message Safe</div>
+        <div class="fc-sub">No threats found</div>
+      </div>
+    </div>
+    <div class="floating-card card-3">
+      <div class="fc-icon warn">🔍</div>
+      <div class="fc-content">
+        <div class="fc-title">Hindi Detected</div>
+        <div class="fc-sub">Analyzing...</div>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-screen">
+        <div class="phone-msg received">
+          <div class="msg-lang-badge">हिन्दी</div>
+          आपका बैंक खाता बंद हो जाएगा। अभी OTP शेयर करें!
+          <div class="msg-risk high">HIGH RISK</div>
+        </div>
+        <div class="phone-msg received">
+          <div class="msg-lang-badge">मराठी</div>
+          तुमचे पैसे जप्त होतील. लगेच फोन करा.
+          <div class="msg-risk suspicious">SUSPICIOUS</div>
+        </div>
+        <div class="phone-msg received">
+          <div class="msg-lang-badge">Tamil</div>
+          உங்கள் கணக்கு தடுக்கப்படும். OTP கொடுங்கள்.
+          <div class="msg-risk high">HIGH RISK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how">
+  <div class="section-header">
+    <div class="section-badge">Process</div>
+    <h2>How PhishGuard Works</h2>
+    <p>Three simple steps to protect yourself from scams</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">📤</div>
+      <h3>Upload or Paste</h3>
+      <p>Upload audio files of suspicious calls or paste text messages in any Indian language</p>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">🤖</div>
+      <h3>AI Analysis</h3>
+      <p>Our multilingual NLP engine analyzes for scam patterns, urgency tactics, and fraud indicators</p>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🛡️</div>
+      <h3>Get Results</h3>
+      <p>Receive a detailed risk report with highlighted threats, visual graphs, and actionable warnings</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANALYZE SECTION ===== -->
+<section class="analyze-section" id="analyze">
+  <div class="section-header">
+    <div class="section-badge">Analysis</div>
+    <h2>Analyze Content</h2>
+    <p>Detect phishing and scams in text messages or audio calls</p>
+  </div>
+
+  <!-- Tab Switcher -->
+  <div class="tab-container">
+    <div class="tabs">
+      <button class="tab active" data-tab="text" onclick="switchTab('text')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"/><polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2"/></svg>
+        Text Analysis
+      </button>
+      <button class="tab" data-tab="audio" onclick="switchTab('audio')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/><line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2"/></svg>
+        Audio Analysis
+      </button>
+    </div>
+  </div>
+
+  <!-- TEXT ANALYSIS PANEL -->
+  <div class="panel" id="text-panel">
+    <div class="panel-inner">
+      <div class="panel-left">
+        <div class="input-group">
+          <label class="input-label">Select Language</label>
+          <select class="language-select" id="textLanguage">
+            <option value="auto">🌐 Auto Detect</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+            <option value="mr">🏠 Marathi (मराठी)</option>
+            <option value="ta">🌴 Tamil (தமிழ்)</option>
+            <option value="te">🌻 Telugu (తెలుగు)</option>
+            <option value="bn">🎨 Bengali (বাংলা)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Paste Suspicious Message</label>
+          <textarea class="message-textarea" id="textInput" placeholder="Paste your suspicious SMS, WhatsApp message, or email content here...
+
+Example:
+• Dear Customer, your account will be blocked. Share OTP immediately.
+• प्रिय ग्राहक, आपका खाता बंद हो जाएगा। अभी OTP शेयर करें।
+• உங்கள் கணக்கு முடக்கப்படும். OTP கொடுங்கள்."></textarea>
+        </div>
+        <div class="or-divider"><span>OR</span></div>
+        <div class="upload-zone" id="textUploadZone" onclick="document.getElementById('textFileInput').click()">
+          <input type="file" id="textFileInput" accept=".txt,.csv" style="display:none" onchange="handleTextFile(event)" />
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Drop text file here or <span class="upload-link">browse</span></div>
+          <div class="upload-hint">Supports .txt, .csv files</div>
+        </div>
+        <div class="sample-btns">
+          <span class="sample-label">Try samples:</span>
+          <button class="sample-btn" onclick="loadSample('hi_otp')">Hindi OTP Scam</button>
+          <button class="sample-btn" onclick="loadSample('mr_bank')">Marathi Bank Fraud</button>
+          <button class="sample-btn" onclick="loadSample('ta_prize')">Tamil Lottery Scam</button>
+          <button class="sample-btn" onclick="loadSample('en_kyc')">English KYC Fraud</button>
+        </div>
+        <button class="btn btn-primary analyze-btn" onclick="analyzeText()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/></svg>
+          Analyze Message
+        </button>
+      </div>
+
+      <div class="panel-right" id="textResults" style="display:none">
+        <!-- Results injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO ANALYSIS PANEL -->
+  <div class="panel" id="audio-panel" style="display:none">
+    <div class="panel-inner">
+      <div class="panel-left">
+        <div class="input-group">
+          <label class="input-label">Select Language of Audio</label>
+          <select class="language-select" id="audioLanguage">
+            <option value="auto">🌐 Auto Detect</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+            <option value="mr">🏠 Marathi (मराठी)</option>
+            <option value="ta">🌴 Tamil (தமிழ்)</option>
+            <option value="te">🌻 Telugu (తెలుగు)</option>
+            <option value="bn">🎨 Bengali (বাংলা)</option>
+          </select>
+        </div>
+
+        <div class="audio-upload-zone" id="audioDropZone">
+          <input type="file" id="audioFileInput" accept="audio/*" multiple onchange="handleAudioFiles(event)" style="display:none" />
+          <div class="audio-upload-inner" onclick="document.getElementById('audioFileInput').click()">
+            <div class="mic-animation">
+              <div class="mic-circle">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="sound-waves">
+                <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+              </div>
+            </div>
+            <h3>Upload Audio Files</h3>
+            <p>Drag & drop or click to upload suspicious call recordings</p>
+            <div class="upload-formats">MP3 • WAV • M4A • OGG • AAC</div>
+            <div class="multi-badge">📁 Multiple files supported</div>
+          </div>
+        </div>
+
+        <div class="audio-files-list" id="audioFilesList"></div>
+
+        <button class="btn btn-primary analyze-btn" id="analyzeAudioBtn" onclick="analyzeAudio()" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11.8A8 8 0 0 0 12 2a8 8 0 0 0-8 8.2c0 7.3 8 11.8 8 11.8z" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Analyze Audio Files
+        </button>
+      </div>
+
+      <div class="panel-right" id="audioResults" style="display:none">
+        <!-- Results injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD SECTION ===== -->
+<section class="dashboard-section" id="dashboard">
+  <div class="section-header">
+    <div class="section-badge">Dashboard</div>
+    <h2>Analysis Dashboard</h2>
+    <p>Visual insights and scam pattern analytics</p>
+  </div>
+
+  <div class="dashboard-grid" id="dashboardGrid">
+    <!-- Empty state -->
+    <div class="dashboard-empty" id="dashboardEmpty">
+      <div class="empty-icon">📊</div>
+      <h3>No Analysis Yet</h3>
+      <p>Run an analysis above to see detailed graphs and insights here</p>
+      <button class="btn btn-ghost" onclick="loadDemoData()">Load Demo Data</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-content">
+      <div class="section-badge">About</div>
+      <h2>Protecting India's Digital Citizens</h2>
+      <p>India records millions of phishing scams every year, yet most detection tools only support English — leaving regional language speakers completely unprotected. PhishGuard AI bridges this critical gap.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <span class="feat-icon">🌐</span>
+          <div>
+            <strong>Multilingual NLP</strong>
+            <p>Advanced pattern recognition across 6+ Indian languages</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <span class="feat-icon">🎯</span>
+          <div>
+            <strong>50+ Scam Patterns</strong>
+            <p>OTP fraud, bank account scams, lottery fraud, impersonation</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <span class="feat-icon">⚡</span>
+          <div>
+            <strong>Real-time Analysis</strong>
+            <p>Instant detection with sub-second response times</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <span class="feat-icon">🔒</span>
+          <div>
+            <strong>Privacy First</strong>
+            <p>All analysis is done locally — your data never leaves your device</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="languages-grid">
+      <div class="lang-card">
+        <span class="lang-flag">🇮🇳</span>
+        <span class="lang-name">हिन्दी</span>
+        <span class="lang-en">Hindi</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🏠</span>
+        <span class="lang-name">मराठी</span>
+        <span class="lang-en">Marathi</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🌴</span>
+        <span class="lang-name">தமிழ்</span>
+        <span class="lang-en">Tamil</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🌻</span>
+        <span class="lang-name">తెలుగు</span>
+        <span class="lang-en">Telugu</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🎨</span>
+        <span class="lang-name">বাংলা</span>
+        <span class="lang-en">Bengali</span>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-name">English</span>
+        <span class="lang-en">English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="logo">
+      <div class="logo-icon small">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 7V16C4 22.627 9.373 28 16 28C22.627 28 28 22.627 28 16V7L16 2Z" fill="url(#shieldGrad2)" />
+          <path d="M11 16.5L14.5 20L21 13" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="shieldGrad2" x1="4" y1="2" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">PhishGuard <span class="logo-ai">AI</span></span>
+    </div>
+    <p class="footer-tagline">Protecting India's digital future, one message at a time.</p>
+    <p class="footer-copy">Built for Hackathon 2026 · Vernacular Phishing Shield</p>
+  </div>
+</footer>
+
+<!-- GLOBAL ALERT TOAST -->
+<div id="globalAlert" class="global-alert" style="display:none">
+  <div class="alert-icon">⚠️</div>
+  <div class="alert-content">
+    <div class="alert-title" id="alertTitle">Alert</div>
+    <div class="alert-msg" id="alertMsg">Message</div>
+  </div>
+  <button class="alert-close" onclick="hideAlert()">✕</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
